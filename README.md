@@ -48,6 +48,15 @@ https://noelbourdeilles.martingrogan.org/?t=<id>#<key>
 
 4. Share the link from `links.json`, e.g. by message or QR code.
 
+## QR codes to print
+
+```
+npm install            # once
+npm run qrcodes        # or: node scripts/qrcodes.mjs
+```
+
+This writes `qrcodes.pdf`: two tracks per A4 page, each with a 10 × 10 cm QR code of its link on the left and its details on the right (title, id, formats, link). It uses `links.json`, so run `node scripts/generate.mjs` first. Print at **100% / actual size** so the QR codes stay 10 cm. The PDF contains the keys, so it's gitignored.
+
 ## Keys
 
 - Keys are stored in `keys.json` (one per track id). It is gitignored and is **the only copy**: back it up somewhere safe.
@@ -98,5 +107,7 @@ Then open `http://localhost:8000/?t=<id>#<key>`. Opening `index.html` directly f
 | `keys.json` | The keys | **no** |
 | `links.json` | Full link of every track (generated) | **no** |
 | `CNAME` | Custom domain for GitHub Pages | yes |
+| `scripts/qrcodes.mjs` | Builds `qrcodes.pdf` from `links.json` | yes |
+| `qrcodes.pdf` | Printable QR codes (generated) | **no** |
 
-Requires Node.js (no dependencies to install).
+Requires Node.js. `npm install` is only needed for the QR code PDF (`qrcode` and `pdfkit`); `generate.mjs` has no dependencies.

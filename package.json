@@ -1,0 +1,12 @@
+{
+  "name": "noel-bourdeilles",
+  "private": true,
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "qrcodes": "node scripts/qrcodes.mjs"
+  },
+  "devDependencies": {
+    "pdfkit": "0.15.2",
+    "qrcode": "1.5.4"
+  }
+}

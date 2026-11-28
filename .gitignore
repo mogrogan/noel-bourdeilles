@@ -1,3 +1,5 @@
 raw_data/
 keys.json
 links.json
+qrcodes.pdf
+node_modules/
