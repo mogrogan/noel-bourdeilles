@@ -5,6 +5,11 @@
 // A track is an image + an audio file sharing the same name, e.g.
 // raw_data/sylvie.jpg + raw_data/sylvie.mp3 -> id "sylvie", title "Sylvie".
 //
+// Titles come from titles.json (gitignored), one per id, e.g.
+// { "abbe-miane": "Abbé Christian Miane" }. Tracks missing from it are added
+// with the id capitalised as title, ready to edit. Editing a title and
+// re-running updates the manifest with the same key, so the link stays the same.
+//
 // Keys live in keys.json (gitignored), one per id. Full links for every track
 // are written to links.json (gitignored too, as it contains the keys), using
 // the domain in CNAME, or the github.io address if there is no CNAME.
@@ -26,6 +31,7 @@ const OUT = 'assets';
 const KEYS = 'keys.json';
 const MANIFEST = 'manifest.json';
 const LINKS = 'links.json';
+const TITLES = 'titles.json';
 const forceAll = process.argv.includes('--force-all');
 
 // Detect the real format from the file's first bytes (sylvie.mp3 is actually M4A).
@@ -64,6 +70,8 @@ for (const file of (await readdir(SRC)).sort()) {
 
 let keys = {};
 let manifest = {};
+let titles = {};
+try { titles = JSON.parse(await readFile(TITLES, 'utf8')); } catch {}
 if (forceAll) {
   await rm(OUT, { recursive: true, force: true });
 } else {
@@ -74,17 +82,33 @@ await mkdir(OUT, { recursive: true });
 const exists = p => access(p).then(() => true, () => false);
 const links = [];
 const newIds = [];
+const retitled = [];
 let skipped = 0;
+
+async function decryptMeta(key, b64) {
+  const buf = Buffer.from(b64, 'base64');
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.subarray(0, 12) }, key, buf.subarray(12));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
 
 for (const [id, t] of Object.entries(tracks)) {
   if (!t.image || !t.audio) { console.warn(`Skipped ${id}: needs both an image and an audio file.`); continue; }
+  const title = (titles[id] ??= id.charAt(0).toUpperCase() + id.slice(1));
+  const metaObj = { title, imageType: t.image.type, audioType: t.audio.type };
+  const meta = new TextEncoder().encode(JSON.stringify(metaObj));
   const m = manifest[id];
-  if (!forceAll && keys[id] && m && await exists(m.image) && await exists(m.audio)) { skipped++; continue; }
-  const title = id.charAt(0).toUpperCase() + id.slice(1);
   const key = keys[id]
-    ? await crypto.subtle.importKey('raw', Buffer.from(keys[id], 'base64url'), 'AES-GCM', true, ['encrypt'])
-    : await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt']);
-  const meta = new TextEncoder().encode(JSON.stringify({ title, imageType: t.image.type, audioType: t.audio.type }));
+    ? await crypto.subtle.importKey('raw', Buffer.from(keys[id], 'base64url'), 'AES-GCM', true, ['encrypt', 'decrypt'])
+    : await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']);
+  if (!forceAll && keys[id] && m && await exists(m.image) && await exists(m.audio)) {
+    // Already encrypted: only refresh the title if it changed in titles.json.
+    const old = await decryptMeta(key, m.meta).catch(() => null);
+    if (old && old.title !== title) {
+      m.meta = Buffer.from(await encrypt(key, new TextEncoder().encode(JSON.stringify({ ...old, title })))).toString('base64');
+      retitled.push(id);
+    } else skipped++;
+    continue;
+  }
 
   const entry = {
     meta: Buffer.from(await encrypt(key, meta)).toString('base64'),
@@ -103,6 +127,7 @@ for (const [id, t] of Object.entries(tracks)) {
 
 await writeFile(MANIFEST, JSON.stringify(manifest, null, 2) + '\n');
 await writeFile(KEYS, JSON.stringify(keys, null, 2) + '\n');
+await writeFile(TITLES, JSON.stringify(Object.fromEntries(Object.entries(titles).sort()), null, 2) + '\n');
 // Site address: custom domain from CNAME, else https://<user>.github.io/<repo>/.
 async function siteUrl() {
   try {
@@ -124,4 +149,5 @@ await writeFile(LINKS, JSON.stringify(all, null, 2) + '\n');
 
 console.log(`Encrypted ${links.length} track(s)` + (forceAll ? ' with new keys. Old links no longer work.' : `, skipped ${skipped} already done.`));
 for (const id of newIds) console.log(`  ${id.padEnd(12)} ${all[id]}`);
+if (retitled.length) console.log(`Updated the title of ${retitled.join(', ')} (links unchanged).`);
 console.log(`All ${Object.keys(all).length} link(s) written to ${LINKS}.`);

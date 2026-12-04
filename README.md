@@ -11,14 +11,14 @@ https://noelbourdeilles.martingrogan.org/?t=<id>#<key>
 
 ## Adding a track
 
-1. Put the photo and the audio in `raw_data/` with the **same file name**. That name becomes the track's id and title:
+1. Put the photo and the audio in `raw_data/` with the **same file name**. That name becomes the track's id (the `?t=` part of the link):
 
    ```
    raw_data/jean.jpg
    raw_data/jean.mp3
    ```
 
-   - Title: the file name with a capital first letter (`jean` → "Jean").
+   - Title: set in `titles.json` (see below). By default, the file name with a capital first letter (`jean` → "Jean").
    - Names may only use letters, digits, `-` and `_` (no spaces or accents).
    - Images: JPEG, PNG or WebP. Audio: MP3, M4A/AAC, OGG or WAV. The format is read from the file content, so a wrong extension doesn't matter.
 
@@ -47,6 +47,21 @@ https://noelbourdeilles.martingrogan.org/?t=<id>#<key>
    GitHub Pages updates within a minute or two.
 
 4. Share the link from `links.json`, e.g. by message or QR code.
+
+## Titles
+
+The title shown on the page is set per track id in `titles.json`, and can use accents, spaces and punctuation:
+
+```json
+{
+  "abbe-miane": "Abbé Christian Miane",
+  "julie-ete": "Julie, l'été"
+}
+```
+
+New tracks are added to it automatically with the default title. To change a title, edit it and run `node scripts/generate.mjs`, then commit and push `manifest.json`. The link stays the same.
+
+Titles are encrypted in `manifest.json`, so only someone with the link can read them. `titles.json` itself is gitignored, since it lists everyone's names in plain text.
 
 ## QR codes to print
 
@@ -105,6 +120,7 @@ Then open `http://localhost:8000/?t=<id>#<key>`. Opening `index.html` directly f
 | `scripts/generate.mjs` | Encrypts `raw_data/` into `assets/` and `manifest.json` | yes |
 | `raw_data/` | Original photos and audio, unencrypted | **no** |
 | `keys.json` | The keys | **no** |
+| `titles.json` | Title of every track | **no** |
 | `links.json` | Full link of every track (generated) | **no** |
 | `CNAME` | Custom domain for GitHub Pages | yes |
 | `scripts/qrcodes.mjs` | Builds `qrcodes.pdf` from `links.json` | yes |
