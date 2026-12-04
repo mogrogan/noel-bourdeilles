@@ -1,7 +1,87 @@
 {
   "sylvie": {
-    "meta": "qtYGKg7rV7KQ6KJ4ywdVZ9rS833vIiB16AX4qeFUpvOAIS5SU+FRGqyEdNnORBidkDdtWPxXSIH9cSc/B15iKQb1+WadJoPd78ihUm7RxAWMUSxIbQW3pnCdlDB9AJs=",
+    "meta": "x0VhQ/VMeLj/5bAU/EHd5PvR2VVyvWjWbCKXfUNsCxndza7VLWEsk4PrWjXnloG2iRl7LDtJA1yD1iJWT5q80fhATHwU+Iel9g6nT9b2JOc6lKt2043vg7opQPJYoHp4wy/mZwbe6MMRlbpnQnhwx5kk",
     "image": "assets/sylvie.image.enc",
     "audio": "assets/sylvie.audio.enc"
+  },
+  "abbe-miane": {
+    "meta": "8BOg7FkHT8zUYEz3M2AgrqSvSQwUZ1RMD5ZSBP4QkgrJ+24sLG0tjkWpFCFU/lNMGC3wUJD8k2lBrPgwpTtnQbF9hB/DLyH21VvL7IegW25k1O8Rq4MSfFCH0XPBBs7mjm3Y1QMNckHDOP3YTGwV",
+    "image": "assets/abbe-miane.image.enc",
+    "audio": "assets/abbe-miane.audio.enc"
+  },
+  "celine": {
+    "meta": "+CkGQh7DXESHuGO5zHUB+fQQgPqJVKRyyG2FLhapQjtlKUju/vWunczkR6J7I1quKrpJt5BhtUDMALoFDOQ5JpN400fkthHsbDwGrfb79iW9oTMbPT2PA1+8W0GcbIql",
+    "image": "assets/celine.image.enc",
+    "audio": "assets/celine.audio.enc"
+  },
+  "clarisse": {
+    "meta": "H8a01Oh4erggyyZBxy3LC97SyDkyiPYKgWMLMnQrmv9gTXoSEaBgcxnd1n2WSf8XcDj5TZbDhgBwj49WhzWakMvxwMuufiE9gXvkApBZ+bKUrEvmPsgPbHCiQAX4IBGQPlYb/XTAv4E=",
+    "image": "assets/clarisse.image.enc",
+    "audio": "assets/clarisse.audio.enc"
+  },
+  "daniele": {
+    "meta": "1nJ3fkv//yi9rZ1+of45UKs5mCC7JTCo6mFx27l+1vAYkMeUrKkq+xnCVvKof3Zayhgs5By9lx0i2UwA18vV6qde3R092EV6e3iaHD/9sl2To2lMZ5JBqZ508qEIevccFH12A+c=",
+    "image": "assets/daniele.image.enc",
+    "audio": "assets/daniele.audio.enc"
+  },
+  "denise": {
+    "meta": "xP+tOhsce/65DrKQTlnxkNHEBFJZZMP31PqVaZsZoQX4ilcW1Ppsy4KiO0lgRtvnbegexSvBssG9bq8jDOg1YJpwU75jjjBslg4MAKR9aDHjviOZJF5+doIi4vTkGSw=",
+    "image": "assets/denise.image.enc",
+    "audio": "assets/denise.audio.enc"
+  },
+  "evelyne": {
+    "meta": "k452yxjHtwd/bscEP6C9YwERSkDfE1dgB5E/cNzdEdl4XJvT306FzhFu+xFgzqt1CVsrH4Zo7ssi5Rbx5ZiR1X0pDNHowqZaO0PVrJZdzoJoRivdpFkM+JO9tcUOxf/KSsG087/3MM0=",
+    "image": "assets/evelyne.image.enc",
+    "audio": "assets/evelyne.audio.enc"
+  },
+  "jacquie": {
+    "meta": "q6c7fKrKZUHT+zTn2xt12UothI3aoEZF4Sq39iKKPZKl1DLgocmP1tM6ozspYcH3Jb7viI7Uc1E4DW1QVPpfUs9sY0ceZvictgoD/IBflnKAT5M3VeKbclWWyiMGr1DBT8r/Mbg8gkv/gCCMyr2fyg==",
+    "image": "assets/jacquie.image.enc",
+    "audio": "assets/jacquie.audio.enc"
+  },
+  "jardiniers": {
+    "meta": "+0ZJ3tjqRRX5xOwUA9eXuOy3P3TSzpj9zAKS+oDjbcODabP5EID8uDJHgqTpig/UN+ppamGfKwoIWFE06gZI3fRC441G1+7S2b7smqGnYVCmDw24kPveU0rGpNnRjKzE94ZnzgZsEqiQKI1qIL3yBOi1Fg==",
+    "image": "assets/jardiniers.image.enc",
+    "audio": "assets/jardiniers.audio.enc"
+  },
+  "julie-ete": {
+    "meta": "9VfF4GH0ot1jy0Q9lZ6ntNRrDzCd2pqINT7qz5GtwoopDFws6bTpICUUjR79kfdASz/t6RaA0TdyrkRIMDJdh8KOmt2bpUAwivgK3PWKdro+gdFdT0hCGV7dTPrfmdjGza0UvK0=",
+    "image": "assets/julie-ete.image.enc",
+    "audio": "assets/julie-ete.audio.enc"
+  },
+  "julie-sapin": {
+    "meta": "Lwlu0bnpKRCpZxdHfElyO2qnXrUlP+bC2AU9jRVP/4y1a+RzDV8mwmqZMPiFaOEa/6fzTsXQ/0t3mYbSTGAtkQ8Wm2HElreOSZf2SlKwLus8K9hhRmIQZvX9QfQmsmRZ51kAkvA=",
+    "image": "assets/julie-sapin.image.enc",
+    "audio": "assets/julie-sapin.audio.enc"
+  },
+  "maurice": {
+    "meta": "DlFug2KhEs+DSoZ/MIYTyPslYSeW9QapqWbM3dY2chaSwPsyrhbL8lZYok6zH/5JLdG8h7jKniIf6B+/THMgGsy/j8QdKNb0Ahm+lawcuULsrymcO0J7YL4zz/2GbCeH",
+    "image": "assets/maurice.image.enc",
+    "audio": "assets/maurice.audio.enc"
+  },
+  "pierrot": {
+    "meta": "TamaApsaGZwXMjXkbIzmmensVwoGuKOOmE96dR0ylJW0YGs13Jp3js4LncZv0CQUEgEnibCIj5gDtn205SSZmNQbTZhmBbZ3q71fj7/ivIUiXzBDhNQt/eNSpZ9qqV1T",
+    "image": "assets/pierrot.image.enc",
+    "audio": "assets/pierrot.audio.enc"
+  },
+  "raymond": {
+    "meta": "h6n3SRER9pyt6HjO2XOEf4Uj9WdUq2mRdvt/CZC4jJVERSUCox4oy9spOiauMUkqpOClB9UGmgJBdnsOHm/EqOHcZy6MkeTLvn8wn5zAYTq9tdhGPTwIDivC1RE9B5VN",
+    "image": "assets/raymond.image.enc",
+    "audio": "assets/raymond.audio.enc"
+  },
+  "rene": {
+    "meta": "QDD/O5C6r4vOIs1QfYqjtQz6b9zWs5tGDrDhmpfrv0H1z0OqDG2XsE5OVnrhqLB+C1zlRPieOQAfkEm+vE6iIIv1Whknz9RGjNzRlypMLGBME9HVqSjQB8Qbyx+7nQ==",
+    "image": "assets/rene.image.enc",
+    "audio": "assets/rene.audio.enc"
+  },
+  "vero": {
+    "meta": "8z3YQ9PGocF0iCfnSc7cWGGmVPVPF4uWaH/j3KEO5YQkwJV+EOEHrnLr7pieF5aYDq+O3/wsTePJ2/jEEhtjOwj8ZQtSRq2cj7avG+zcwsviUmjV21y9I0sjqByve3E=",
+    "image": "assets/vero.image.enc",
+    "audio": "assets/vero.audio.enc"
+  },
+  "qui-suis-je": {
+    "meta": "PsLLReLe6TPhyHilYUWdS7a1d/Ibg/vAfW88qJZkWQ/FAP5W91D2GgqUTRMIoe8neltJmg3tDxLhP9tRvBSDXgHivX3bRtlcYUxibGbUh9YzhrVpZ1fMOdqBW3JkBHjZuevzrf6C",
+    "image": "assets/qui-suis-je.image.enc",
+    "audio": "assets/qui-suis-je.audio.enc"
   }
 }
